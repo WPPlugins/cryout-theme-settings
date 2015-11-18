@@ -1,0 +1,98 @@
+	<div class="wrap">
+		<h2><?php _e('Cryout Serious Theme Settings Status', 'cryout-theme-settings') ?></h2>
+		
+			<?php if ($this->status == 1): ?>
+			<div class="updated"><p>Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']); ?></strong>. 
+				The plugin is <strong style="color: #008000;">active</strong>.<br>
+				<br>
+				Navigate <a href="themes.php?page=<?php echo $this->current_theme['slug'] ?>-page"><strong>here</strong></a> to configure <?php echo ucwords($this->current_theme['slug']) ?>.
+				</p></div>
+			<?php else: ?>
+			<div class="error"><p>
+			<?php
+				switch ($this->status):
+					case 3: 
+					// unsupported theme ?>
+						Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']); ?></strong>.<br><br>
+						This plugin is designed to work only with the supported themes. <br>
+						The plugin is <strong style="color: #800000;">INACTIVE</strong>. <?php
+					break;
+					case 2:
+					// unsupported version ?>
+						Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']) ?></strong>, however the plugin is only compatible with version <b><?php echo $this->supported_themes[$this->current_theme['slug']] ?></b> or newer of <em><?php echo ucwords($this->current_theme['slug']) ?></em>.<br><br>
+						You are running <em><?php echo ucwords($this->current_theme['slug']) ?> v<?php echo $this->current_theme['version'] ?></em>. Please update the theme or disable this plugin.</br>
+						The plugin is <strong style="color: #800000;">INACTIVE</strong>. <?php					
+					break;
+					case 0:
+					default: 
+					// inactive/undefined ?>
+						Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']); ?></strong>.<br>
+						This plugin is designed to work only with the supported themes. <br>
+						The plugin is <strong style="color: #800000;">INACTIVE</strong>. <?php
+					break; ?>
+			<?php endswitch; ?>
+			</p></div>
+			<?php endif; ?>
+			
+		<div id="poststuff">
+		<div id="post-body" class="metabox-holder columns-2">
+			
+			<div id="post-body-content">
+						
+					<div class="postbox">
+
+						<div class="handlediv" title="Click to toggle"><br></div>
+						<h3 class="hndle"><span>About</span></h3>
+
+						<div class="inside">
+							<p>
+							This plugin is designed to inter-operate with our supported themes:
+							<ul><li><a href="http://wordpress.org/themes/nirvana" target="_blank">Nirvana</a> version 1.2 and newer</li>
+							<li><a href="http://wordpress.org/themes/parabola" target="_blank">Parabola</a> version 1.6 and newer</li>
+							<li><a href="http://wordpress.org/themes/tempera" target="_blank">Tempera</a> version 1.4 and newer</li>
+							</ul>
+							To restore their theme settings pages which we had to remove due to the Customize-based settings enforcement.
+							</p>							
+						</div>
+					</div>
+					
+			</div> <!-- post-body-content-->
+
+			<div class="postbox-container" id="postbox-container-1">
+
+						<div class="meta-box-sortables">
+
+							<div class="postbox">
+								<div class="handlediv"><br></div>
+								<h3 style="text-align: center;" class="hndle">
+									<span><strong>Cryout Serious Theme Settings</strong></span>
+								</h3>
+
+								<div class="inside">
+									<div style="text-align: center; margin: auto">
+										<strong>version: <?php echo $this->version ?></strong><br>
+										by Cryout Creations<br>
+										<a target="_blank" href="http://www.cryoutcreations.eu/">www.cryoutcreations.eu</a>
+									</div>
+								</div>
+							</div>
+
+							<div class="postbox">
+								<div class="handlediv"><br></div>
+								<h3 style="text-align: center;" class="hndle">
+									<span>Support</span>
+								</h3><div class="inside">
+									<div style="text-align: center; margin: auto">
+										For support questions,<br>
+										please use <a target="_blank" href="http://www.cryoutcreations.eu/forum">our forum</a>. 
+									</div>
+								</div>
+							</div>
+						</div>
+			</div> <!-- postbox-container -->
+
+		</div> <!-- post-body -->
+		<br class="clear">
+		</div> <!-- poststuff -->
+
+	</div><!--end wrap-->
