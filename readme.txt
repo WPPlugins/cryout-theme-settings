@@ -4,7 +4,7 @@ Donate link: http://www.cryoutcreations.eu/donate/
 Tags: theme, admin
 Requires at least: 4.0
 Tested up to: 4.3.1
-Stable tag: 0.5
+Stable tag: 0.5.1
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -16,7 +16,6 @@ This plugin is designed to inter-operate with our [Parabola](https://wordpress.o
 
 = Compatibility = 
 The plugin is meant to be used with the following theme releases:
-
 * Parabola version 1.6 and newer
 * Tempera version 1.4 and newer
 * Nirvana version 1.2 and newer
@@ -29,6 +28,10 @@ The plugin is meant to be used with the following theme releases:
 3. Navigate to Appearance > "Theme" Settings to access the restored theme settings page. 
 
 == Changelog ==
+
+= 0.5.1 = 
+* Fixed detection of parent theme name and version when using a child theme
+* Clarified plugin information
 
 = 0.5 =
 * Initial release. Currently only Nirvana implements support for this plugin.

@@ -13,14 +13,14 @@
 				switch ($this->status):
 					case 3: 
 					// unsupported theme ?>
-						Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']); ?></strong>.<br><br>
+						Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']); ?></strong>.<br>
 						This plugin is designed to work only with the supported themes. <br>
 						The plugin is <strong style="color: #800000;">INACTIVE</strong>. <?php
 					break;
 					case 2:
 					// unsupported version ?>
-						Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']) ?></strong>, however the plugin is only compatible with version <b><?php echo $this->supported_themes[$this->current_theme['slug']] ?></b> or newer of <em><?php echo ucwords($this->current_theme['slug']) ?></em>.<br><br>
-						You are running <em><?php echo ucwords($this->current_theme['slug']) ?> v<?php echo $this->current_theme['version'] ?></em>. Please update the theme or disable this plugin.</br>
+						Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']) ?></strong>, however the plugin is designed to work with version <b><?php echo $this->supported_themes[$this->current_theme['slug']] ?></b> or newer of <em><?php echo ucwords($this->current_theme['slug']) ?></em>.<br>
+						You are running <em><?php echo ucwords($this->current_theme['slug']) ?> version <?php echo $this->current_theme['version'] ?></em> which does not need this plugin.</br>
 						The plugin is <strong style="color: #800000;">INACTIVE</strong>. <?php					
 					break;
 					case 0:
@@ -51,7 +51,8 @@
 							<li><a href="http://wordpress.org/themes/parabola" target="_blank">Parabola</a> version 1.6 and newer</li>
 							<li><a href="http://wordpress.org/themes/tempera" target="_blank">Tempera</a> version 1.4 and newer</li>
 							</ul>
-							To restore their theme settings pages which we had to remove due to the Customize-based settings enforcement.
+							To restore their theme settings pages which we had to remove due to the Customize-based settings enforcement.<br>
+							If you are using a different theme or theme version you do not need this plugin. 
 							</p>							
 						</div>
 					</div>
@@ -72,7 +73,7 @@
 									<div style="text-align: center; margin: auto">
 										<strong>version: <?php echo $this->version ?></strong><br>
 										by Cryout Creations<br>
-										<a target="_blank" href="http://www.cryoutcreations.eu/">www.cryoutcreations.eu</a>
+										<a target="_blank" href="http://www.cryoutcreations.eu/cryout-theme-settings/">www.cryoutcreations.eu</a>
 									</div>
 								</div>
 							</div>

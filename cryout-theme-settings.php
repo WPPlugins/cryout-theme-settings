@@ -3,7 +3,7 @@
     Plugin Name: Cryout Serious Theme Settings
     Plugin URI: http://www.cryoutcreations.eu/serious-theme-settings
     Description: This plugin is designed to restore our theme's settings page functionality after the enforcement of the Customize-based theme settings. It is only compatible with and will only function when one of our themes is active: Nirvana, Parabola or Tempera.
-    Version: 0.5
+    Version: 0.5.1
     Author: Cryout Creations
     Author URI: http://www.cryoutcreations.eu
 	License: GPLv3
@@ -11,7 +11,7 @@
 */
 
 class Cryout_Theme_Settings {
-	public $version = "0.5";
+	public $version = "0.5.1";
 	public $settings = array();
 	
 	private $status = 0; // 0 = inactive, 1 = active, 2 = good theme, wrong version, 3 = wrong theme
@@ -52,7 +52,7 @@ class Cryout_Theme_Settings {
 	
 	function supported_theme(){
 		$current_theme_slug = strtolower( wp_get_theme()->Template );
-		$current_theme_version = wp_get_theme()->Version;
+		$current_theme_version = wp_get_theme($current_theme_slug)->Version;
 		
 		$this->current_theme = array(
 			'slug' => $current_theme_slug, 
