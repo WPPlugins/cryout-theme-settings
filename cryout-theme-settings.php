@@ -3,7 +3,7 @@
     Plugin Name: Cryout Serious Theme Settings
     Plugin URI: http://www.cryoutcreations.eu/serious-theme-settings
     Description: This plugin is designed to restore our theme's settings page functionality after the enforcement of the Customize-based theme settings. It is only compatible with and will only function when one of our themes is active: Nirvana, Parabola or Tempera.
-    Version: 0.5.1
+    Version: 0.5.2
     Author: Cryout Creations
     Author URI: http://www.cryoutcreations.eu
 	License: GPLv3
@@ -11,15 +11,20 @@
 */
 
 class Cryout_Theme_Settings {
-	public $version = "0.5.1";
+	public $version = "0.5.2";
 	public $settings = array();
 	
-	private $status = 0; // 0 = inactive, 1 = active, 2 = good theme, wrong version, 3 = wrong theme
+	private $status = 0; // 0 = inactive, 1 = active, 2 = good theme, wrong version, 3 = wrong theme, 4 = compatibility for wp4.4
 	
 	private $supported_themes = array(
 		'nirvana' => '1.2',
 		'tempera' => '1.4',
 		'parabola' => '1.6',
+	);
+	private $compatibility_themes = array(
+		'tempera' => '0.9',
+		'parabola' => '0.9',
+		'mantra' => '2.0',
 	);
 	private $slug = 'cryout-theme-settings';
 	private $title = '';
@@ -34,13 +39,24 @@ class Cryout_Theme_Settings {
 		$this->title = __( 'Cryout Serious Theme Settings', 'cryout-theme-settings' );
 		if ( $this->supported_theme() ):
 		
+			switch ($this->status):
+				case 1: // restore theme settings
+					
+					include_once( plugin_dir_path( __FILE__ ) . 'inc/' . strtolower($this->current_theme['slug']) . '.php' );
+				
+				break; 
+				case 4: // repair wrong headings 
+				
+					add_action( 'admin_init', array( $this, 'enqueue_script' ) );
+				
+				break;
+				
+				default: 			
+				break;
+			endswitch;
+		
 			//add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_style' ) ); // not currently used
 			//add_action( 'admin_init', array( $this, 'register_settings' ) ); // not currently used
-			
-			//$this->slug = 'cryout-' . strtolower($this->current_theme['slug']) . '-settings'; 
-			//$this->title = ucwords($this->current_theme['slug']) . ' ' . __( 'Settings', 'cryout-theme-settings' );
-			
-			include_once( plugin_dir_path( __FILE__ ) . 'inc/' . strtolower($this->current_theme['slug']) . '.php' );
 			
 		endif; 	
 
@@ -51,6 +67,8 @@ class Cryout_Theme_Settings {
 	} // register()
 	
 	function supported_theme(){
+		global $wp_version;
+	
 		$current_theme_slug = strtolower( wp_get_theme()->Template );
 		$current_theme_version = wp_get_theme($current_theme_slug)->Version;
 		
@@ -65,6 +83,11 @@ class Cryout_Theme_Settings {
 				// supported version
 				$this->status = 1;
 				return 1;
+			elseif ( ($version_compare( $current_theme_version, $this->compatibility_themes[$current_theme_slug] ) >=0 ) && 
+					(version_compare($wp_version, '4.4') >= 0) ):
+				// compatibility mode
+				$this->status = 4;
+				return 4;
 			else:
 				// unsupported version
 				$this->status = 2;
@@ -77,6 +100,10 @@ class Cryout_Theme_Settings {
 		};	
 	
 	} // supported_theme()
+	
+	public function enqueue_script() {
+		wp_enqueue_script( 'cryout-theme-settings-code', plugins_url( 'code.js', __FILE__ ) );
+	} // enqueue_script()
 	
 	/* currently not used
 	public function enqueue_styles() {

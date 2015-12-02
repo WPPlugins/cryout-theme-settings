@@ -7,6 +7,12 @@
 				<br>
 				Navigate <a href="themes.php?page=<?php echo $this->current_theme['slug'] ?>-page"><strong>here</strong></a> to configure <?php echo ucwords($this->current_theme['slug']) ?>.
 				</p></div>
+			<?php elseif ($this->status == 4): ?>
+			<div class="updated"><p>Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']); ?></strong> and you are running Wordpress 4.4 or newer. 
+				The plugin is <strong style="color: #008000;">active</strong> in compatibility mode.<br>
+				<br>
+				Navigate <a href="themes.php?page=<?php echo $this->current_theme['slug'] ?>-page"><strong>here</strong></a> to configure <?php echo ucwords($this->current_theme['slug']) ?>.
+				</p></div>
 			<?php else: ?>
 			<div class="error"><p>
 			<?php
