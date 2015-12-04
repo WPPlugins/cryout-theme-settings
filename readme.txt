@@ -4,12 +4,11 @@ Donate link: http://www.cryoutcreations.eu/donate/
 Tags: theme, admin
 Requires at least: 4.0
 Tested up to: 4.4-RC1
-Stable tag: 0.5.2
+Stable tag: 0.5.3
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
-This plugin is designed to inter-operate with our Mantra, Parabola, Tempera, Nirvana themes and restore their advanced settings pages.
-It will also return the themes' settings pages to working condition after a problematic functionality change in Wordpress 4.4-RC1 and newer.
+This plugin is designed to inter-operate with our Mantra, Parabola, Tempera, Nirvana themes to restore their settings pages.
 
 == Description ==
 
@@ -19,23 +18,31 @@ Additionally, it returns the themes' settings pages to working condition in Mant
 
 = Compatibility = 
 The plugin is meant to be used with the following theme releases:
+
 * Parabola version 1.6 and newer
 * Tempera version 1.4 and newer
 * Nirvana version 1.2 and newer
 
 On Wordpress 4.4-RC1 or newer it will restore the settings pages to working condition in:
-* Parabola versions up to 1.5.1
-* Tempera versions up to 1.3.3
-* Mantra versions between 2.0 and 2.4.1.1
+
+* Parabola versions 0.9 - 1.5.1
+* Tempera versions 0.9 - 1.3.3
+* Mantra versions 2.0 - 2.4.1.1
+
+You do not need this plugin if you do not use one of the listed themes and do not use Wordpress 4.4
 
 == Installation ==
 
-0. Have one of our supported themes activated.
+0. Have one of our supported themes activated with a non-working or missing settings page.
 1. Upload `cryout-theme-settings` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Navigate to Appearance > "Theme" Settings to access the restored theme settings page. 
 
 == Changelog ==
+
+= 0.5.3 = 
+* Added support for Tempera 1.4
+* Fixed typo causing error in compatibility code
 
 = 0.5.2 = 
 * Added themes compatibility fix for WordPress 4.4-RC1 and newer
@@ -45,4 +52,4 @@ On Wordpress 4.4-RC1 or newer it will restore the settings pages to working cond
 * Clarified plugin information
 
 = 0.5 =
-* Initial release. Currently only Nirvana implements support for this plugin.
+* Initial release. Currently only Nirvana 1.2 implements support for this plugin.

@@ -10,7 +10,7 @@ function nirvana_theme_settings_restore($class='') {
 		<form name="nirvana_form" id="nirvana_form" action="options.php" method="post" enctype="multipart/form-data">
 			<div id="accordion" class="<?php echo $class; ?>">
 				<?php settings_fields('nirvana_settings'); ?>
-				<?php do_settings_sections($cryout_theme_settings->current_theme['slug'] . '-page'); ?>
+				<?php do_settings_sections('nirvana-page'); ?>
 			</div>
 			<div id="submitDiv">
 			    <br>
