@@ -3,7 +3,7 @@
     Plugin Name: Cryout Serious Theme Settings
     Plugin URI: http://www.cryoutcreations.eu/serious-theme-settings
     Description: This plugin is designed to restore our theme's settings page functionality after the enforcement of the Customize-based theme settings. It is only compatible with and will only function when one of our themes is active: Nirvana, Parabola or Tempera.
-    Version: 0.5.3
+    Version: 0.5.4
     Author: Cryout Creations
     Author URI: http://www.cryoutcreations.eu
 	License: GPLv3
@@ -11,7 +11,7 @@
 */
 
 class Cryout_Theme_Settings {
-	public $version = "0.5.3";
+	public $version = "0.5.4";
 	public $settings = array();
 	
 	private $status = 0; // 0 = inactive, 1 = active, 2 = good theme, wrong version, 3 = wrong theme, 4 = compatibility for wp4.4
@@ -20,6 +20,7 @@ class Cryout_Theme_Settings {
 		'nirvana' => '1.2',
 		'tempera' => '1.4',
 		'parabola' => '1.6',
+		'mantra' => '3.0',
 	);
 	private $compatibility_themes = array(
 		'tempera' => '0.9',
@@ -84,7 +85,7 @@ class Cryout_Theme_Settings {
 				$this->status = 1;
 				return 1;
 			elseif ( (version_compare( $current_theme_version, $this->compatibility_themes[$current_theme_slug] ) >=0 ) && 
-					(version_compare($wp_version, '4.4') >= 0) ):
+					(version_compare($wp_version, '4.3.9999') >= 0) ):
 				// compatibility mode
 				$this->status = 4;
 				return 4;
@@ -102,7 +103,7 @@ class Cryout_Theme_Settings {
 	} // supported_theme()
 	
 	public function enqueue_script($hook) {
-		if ( $GLOBALS['plugin_page'] == $this->current_theme['slug'] . '-page' )
+		if ( !empty($GLOBALS['plugin_page']) && ($GLOBALS['plugin_page'] == $this->current_theme['slug'] . '-page') )
 			wp_enqueue_script( 'cryout-theme-settings-code', plugins_url( 'code.js', __FILE__ ), NULL, $this->version );
 	} // enqueue_script()
 	

@@ -8,7 +8,7 @@
 				Navigate <a href="themes.php?page=<?php echo $this->current_theme['slug'] ?>-page"><strong>here</strong></a> to configure <?php echo ucwords($this->current_theme['slug']) ?>.
 				</p></div>
 			<?php elseif ($this->status == 4): ?>
-			<div class="updated"><p>Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']); ?></strong> and you are running Wordpress 4.4 or newer. 
+			<div class="updated"><p>Current active (or parent) theme is: <strong><?php echo ucwords($this->current_theme['slug']); ?></strong> and you are running WordPress 4.4 or newer. 
 				The plugin is <strong style="color: #008000;">active</strong> in compatibility mode.<br>
 				<br>
 				Navigate <a href="themes.php?page=<?php echo $this->current_theme['slug'] ?>-page"><strong>here</strong></a> to configure <?php echo ucwords($this->current_theme['slug']) ?>.
@@ -58,8 +58,16 @@
 							<li><a href="http://wordpress.org/themes/tempera" target="_blank">Tempera</a> version 1.4 and newer</li>
 							</ul>
 							To restore their theme settings pages which we had to remove due to the Customize-based settings enforcement.<br>
-							If you are using a different theme or theme version you do not need this plugin. 
-							</p>							
+							</p>
+							<hr>
+							<p>
+							Additionally, the plugin will restore the settings page to working condition on WordPress 4.4-RC1 and newer with:
+							<ul><li><u>Tempera</u> versions 0.9 - 1.3.3</li>
+							<li><u>Parabola</u> versions 0.9 - 1.5.1</li>
+							<li><a href="http://wordpress.org/themes/mantra" target="_blank">Mantra</a> versions 2.0 - 2.4.1.1</li>
+							</ul>
+							</p>
+							<p>If you are using a different theme or a theme version not listed here this plugin will not activate.</p>
 						</div>
 					</div>
 					
