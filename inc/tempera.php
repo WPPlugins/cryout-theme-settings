@@ -4,7 +4,6 @@ if (function_exists('tempera_init_fn')):
 endif;
 
 function tempera_theme_settings_restore($class='') { 
-	global $wp_version;
 	global $cryout_theme_settings;
 ?>
 		<form name="tempera_form" id="tempera_form" action="options.php" method="post" enctype="multipart/form-data">

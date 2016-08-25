@@ -39,6 +39,12 @@
 			<?php endswitch; ?>
 			</p></div>
 			<?php endif; ?>
+			<?php if ($this->renamed_theme) :?>
+			<div class="error">
+				<p>The plugin has detected that you have renamed the theme folder - this will limit your ability to update the theme.<br>
+				If you need to customize the theme code, we strongly recommend creating a <a href="http://www.cryoutcreations.eu/wordpress-themes/wordpress-tutorials/wordpress-child-themes" target="_blank">child theme</a>.</p>
+			</div>
+			<?php endif; ?>
 			
 		<div id="poststuff">
 		<div id="post-body" class="metabox-holder columns-2">

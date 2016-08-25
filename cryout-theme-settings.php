@@ -3,7 +3,7 @@
     Plugin Name: Cryout Serious Theme Settings
     Plugin URI: http://www.cryoutcreations.eu/serious-theme-settings
     Description: This plugin is designed to restore our theme's settings page functionality after the enforcement of the Customize-based theme settings. It is only compatible with and will only function when one of our themes is active: Nirvana, Parabola or Tempera.
-    Version: 0.5.4
+    Version: 0.5.5
     Author: Cryout Creations
     Author URI: http://www.cryoutcreations.eu
 	License: GPLv3
@@ -11,7 +11,7 @@
 */
 
 class Cryout_Theme_Settings {
-	public $version = "0.5.4";
+	public $version = "0.5.5";
 	public $settings = array();
 	
 	private $status = 0; // 0 = inactive, 1 = active, 2 = good theme, wrong version, 3 = wrong theme, 4 = compatibility for wp4.4
@@ -30,6 +30,7 @@ class Cryout_Theme_Settings {
 	private $slug = 'cryout-theme-settings';
 	private $title = '';
 	public $current_theme = array();
+	public $renamed_theme = false;
 	
 	public function __construct(){
 		add_action( 'init', array( $this, 'register' ) );	
@@ -73,10 +74,41 @@ class Cryout_Theme_Settings {
 		$current_theme_slug = strtolower( wp_get_theme()->Template );
 		$current_theme_version = wp_get_theme($current_theme_slug)->Version;
 		
+		if (!in_array( $current_theme_slug, array_keys( $this->supported_themes) )) {
+			// theme slug does not match supported themes
+			// perform additional checks for theme constants
+		
+			if (defined('_CRYOUT_THEME_NAME')) {
+				if ($current_theme_slug != _CRYOUT_THEME_NAME) $this->renamed_theme = true;
+				$current_theme_slug = _CRYOUT_THEME_NAME;
+				if (defined('_CRYOUT_THEME_VERSION')) $current_theme_version = _CRYOUT_THEME_VERSION;
+			}
+			if (defined('MANTRA_VERSION')) {
+				if ($current_theme_slug != 'mantra') $this->renamed_theme = true;
+				$current_theme_slug = 'mantra';
+				$current_theme_version = MANTRA_VERSION;		
+			}
+			if (defined('PARABOLA_VERSION')) {
+				if ($current_theme_slug != 'parabola') $this->renamed_theme = true;
+				$current_theme_slug = 'parabola';
+				$current_theme_version = PARABOLA_VERSION;		
+			}
+			if (defined('TEMPERA_VERSION')) {
+				if ($current_theme_slug != 'tempera') $this->renamed_theme = true;
+				$current_theme_slug = 'tempera';
+				$current_theme_version = TEMPERA_VERSION;		
+			}
+			if (defined('NIRVANA_VERSION')) {
+				if ($current_theme_slug != 'nirvana') $this->renamed_theme = true;
+				$current_theme_slug = 'nirvana';
+				$current_theme_version = NIRVANA_VERSION;		
+			}
+		} // end additional checks
+		
 		$this->current_theme = array(
 			'slug' => $current_theme_slug, 
 			'version' => $current_theme_version,
-		);
+		);		
 		
 		if (in_array( $current_theme_slug, array_keys( $this->supported_themes) )) {
 			// supported theme, check version
