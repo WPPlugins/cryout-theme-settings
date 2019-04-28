@@ -3,8 +3,8 @@ Contributors: Cryout Creations
 Donate link: https://www.cryoutcreations.eu/donate/
 Tags: theme, admin
 Requires at least: 4.2
-Tested up to: 4.9.1
-Stable tag: 0.5.9
+Tested up to: 5.2
+Stable tag: 0.5.10
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -49,6 +49,10 @@ You do not need this plugin if you use do not use any of the listed themes.
 3. Navigate to Appearance > [Theme] Settings to access the restored theme settings page. 
 
 == Changelog ==
+
+= 0.5.10 =
+* Updated themes information
+* Bumped supported WordPress version to 5.2
 
 = 0.5.9 =
 * Extended support for Mantra 3.0
