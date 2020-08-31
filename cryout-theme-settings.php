@@ -1,9 +1,9 @@
 <?php
 /*
     Plugin Name: Cryout Serious Theme Settings
-    Plugin URI: https://www.cryoutcreations.eu/serious-theme-settings
-    Description: This plugin is designed to restore our theme's settings page functionality after the enforcement of the Customize-based theme settings. It is only compatible with and will only function when one of our themes is active: Nirvana, Parabola, Tempera or Mantra.
-    Version: 0.5.10
+    Plugin URI: https://www.cryoutcreations.eu/wordpress-plugins/serious-theme-settings
+    Description: This plugin is designed to enable the themes' settings page functionality. It will work with the following themes: Nirvana, Parabola, Tempera or Mantra.
+    Version: 0.5.11
     Author: Cryout Creations
     Author URI: https://www.cryoutcreations.eu
 	License: GPLv3
@@ -14,7 +14,7 @@
 if ( !defined( 'ABSPATH' ) ) exit;
 
 class Cryout_Theme_Settings {
-	public $version = "0.5.10";
+	public $version = "0.5.11";
 	public $settings = array();
 
 	private $status = 0; // 0 = inactive, 1 = active, 2 = good theme, wrong version, 3 = wrong theme, 4 = compatibility for wp4.4, 5 = theme requires update
@@ -38,6 +38,11 @@ class Cryout_Theme_Settings {
 	public $current_theme = array();
 	public $plugin_page = array();
 	public $renamed_theme = false;
+	
+	// by freshness
+	private $suggested_themes = array(
+		'esotera', 'roseta', 'anima', 'kahuna', 'septera', 'fluida', 'verbosa', 
+	);
 
 	public function __construct(){
 		add_action( 'init', array( $this, 'register' ) );
@@ -45,7 +50,7 @@ class Cryout_Theme_Settings {
 
 	public function register(){
 
-		$this->title = __( 'Cryout Serious Theme Settings', 'cryout-theme-settings' );
+		$this->title = __( 'Serious Theme Settings', 'cryout-theme-settings' );
 		if ( $this->supported_theme() ):
 
 			switch ($this->status):
@@ -182,6 +187,10 @@ class Cryout_Theme_Settings {
 
 	public function settings_page() {
 		require_once( plugin_dir_path( __FILE__ ) . 'inc/settings.php' );
+	}
+	
+	public function get_suggested_themes() {
+		return $this->suggested_themes;
 	}
 
 } // class Cryout_Theme_Settings

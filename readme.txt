@@ -3,21 +3,19 @@ Contributors: Cryout Creations
 Donate link: https://www.cryoutcreations.eu/donate/
 Tags: theme, admin
 Requires at least: 4.2
-Tested up to: 5.2
-Stable tag: 0.5.10
+Tested up to: 5.5
+Stable tag: 0.5.11
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
-This plugin is designed to inter-operate with our Mantra, Parabola, Tempera, Nirvana themes to restore their settings pages.
+This plugin is designed to inter-operate with our Mantra, Parabola, Tempera, Nirvana themes to enable their settings pages.
 
 == Description ==
 
-This plugin is designed to inter-operate with our [Nirvana](https://wordpress.org/themes/nirvana/), [Tempera](https://wordpress.org/themes/tempera/), [Parabola](https://wordpress.org/themes/parabola/), [Mantra](https://wordpress.org/themes/mantra/) themes and restore their advanced settings pages which we had to remove due to the Customize-based settings transition.
-
-Additionally, it fixes an incompatibility between the older version of listed themes and Wordpress 4.4 and newer.
+This plugin is designed to inter-operate with our [Nirvana](https://wordpress.org/themes/nirvana/), [Tempera](https://wordpress.org/themes/tempera/), [Parabola](https://wordpress.org/themes/parabola/) and [Mantra](https://wordpress.org/themes/mantra/) themes and enable their advanced settings pages which we had to remove due to the Customize-based settings transition.
 
 = Compatibility = 
-The plugin is meant to be used with the following theme releases regardless of WordPress version:
+The plugin is intended to be used with the following theme releases regardless of WordPress version:
 
 * Nirvana version 1.2 and newer
 * Tempera version 1.4 and newer
@@ -30,7 +28,7 @@ Additionally, it is needed to correct an incompatibility between WordPress 4.4 a
 * Parabola versions 0.9 - 1.5.1
 * Mantra versions 2.0 - 2.4.1.1
 
-You do not need this plugin if you use do not use any of the listed themes.
+This plugin will do nothing if you do not use any of the listed themes.
 
 == Installation ==
 
@@ -49,6 +47,11 @@ You do not need this plugin if you use do not use any of the listed themes.
 3. Navigate to Appearance > [Theme] Settings to access the restored theme settings page. 
 
 == Changelog ==
+
+= 0.5.11 = 
+* Updated for compatibility with the changes in Mantra 3.3.0
+* Some code cleanup and optimization
+* Bumped supported WordPress version to 5.5
 
 = 0.5.10 =
 * Updated themes information

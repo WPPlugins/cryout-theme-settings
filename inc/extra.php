@@ -1,6 +1,8 @@
 <?php 
 // Exit if accessed directly
 if ( !defined( 'ABSPATH' ) ) exit; 
+
+	
 ?>
 	<div id="latest-themes" class="postbox">
 		<h3 class="hndle"> Our latest free themes </h3>
@@ -8,18 +10,20 @@ if ( !defined( 'ABSPATH' ) ) exit;
 			<a href="#" class="control_next">&raquo;</a>
 			<a href="#" class="control_prev">&laquo;</a>
 			<ul>
-				<li><a href="https://www.cryoutcreations.eu/wordpress-themes/roseta" target="_blank"><span class="item-title">Roseta WordPress Theme</span><img src="<?php echo $url ?>/roseta.jpg"></a></li>
-				<li><a href="https://www.cryoutcreations.eu/wordpress-themes/kahuna" target="_blank"><span class="item-title">Kahuna WordPress Theme</span><img src="<?php echo $url ?>/kahuna.jpg"></a></li>
-				<li><a href="https://www.cryoutcreations.eu/wordpress-themes/anima" target="_blank"><span class="item-title">Anima WordPress Theme</span><img src="<?php echo $url ?>/anima.jpg"></a></li>
-				<li><a href="https://www.cryoutcreations.eu/wordpress-themes/septera" target="_blank"><span class="item-title">Septera WordPress Theme</span><img src="<?php echo $url ?>/septera.jpg"></a></li>
-				<li><a href="https://www.cryoutcreations.eu/wordpress-themes/fluida" target="_blank"><span class="item-title">Fluida WordPress Theme</span><img src="<?php echo $url ?>/fluida.jpg"></a></li>
-				<li><a href="https://www.cryoutcreations.eu/wordpress-themes/verbosa" target="_blank"><span class="item-title">Verbosa WordPress Theme</span><img src="<?php echo $url ?>/verbosa.jpg"></a></li>
+				<?php 
+				global $cryout_theme_settings;
+				$themes = $cryout_theme_settings->get_suggested_themes();
+				shuffle( $themes );
+				foreach ( $themes as $theme ) { ?>
+				<li>
+					<?php printf( '<a href="https://www.cryoutcreations.eu/wordpress-themes/%1$s" target="_blank"><span class="item-title">%2$s WordPress Theme</span><img src="%3$s/%1$s.jpg"></a>', $theme, ucwords( $theme ), $url ) ?>
+				</li>
+				<?php } // foreach ?>
 			</ul>
 		</div>
 	</div>
 	
 	<div id="priority-support" class="postbox priority-support">
-		<div title="Click to toggle" class="handlediv"><br /></div>
 		<h3 class="hndle"> Need help? </h3>
 		<div class="inside">
 			<a href="https://www.cryoutcreations.eu/pricing" target="_blank"><img src="<?php echo $url ?>/priority-support.jpg"></a>

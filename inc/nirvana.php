@@ -25,6 +25,6 @@ function nirvana_theme_settings_restore($class='') {
 } // nirvana_theme_settings_buttons()
 
 function nirvana_extra() { 
-	$url = plugin_dir_url( dirname(__FILE__) ) . '/media';
+	$url = untrailingslashit( plugin_dir_url( dirname(__FILE__) ) ) . '/media';
 	include_once( plugin_dir_path( __FILE__ ) . 'extra.php' );
 } // nirvana_extra()
