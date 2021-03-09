@@ -3,7 +3,7 @@
     Plugin Name: Cryout Serious Theme Settings
     Plugin URI: https://www.cryoutcreations.eu/wordpress-plugins/serious-theme-settings
     Description: This plugin is designed to enable the themes' settings page functionality. It will work with the following themes: Nirvana, Parabola, Tempera or Mantra.
-    Version: 0.5.11
+    Version: 0.5.12
     Author: Cryout Creations
     Author URI: https://www.cryoutcreations.eu
 	License: GPLv3
@@ -14,7 +14,7 @@
 if ( !defined( 'ABSPATH' ) ) exit;
 
 class Cryout_Theme_Settings {
-	public $version = "0.5.11";
+	public $version = "0.5.12";
 	public $settings = array();
 
 	private $status = 0; // 0 = inactive, 1 = active, 2 = good theme, wrong version, 3 = wrong theme, 4 = compatibility for wp4.4, 5 = theme requires update
@@ -41,7 +41,7 @@ class Cryout_Theme_Settings {
 	
 	// by freshness
 	private $suggested_themes = array(
-		'esotera', 'roseta', 'anima', 'kahuna', 'septera', 'fluida', 'verbosa', 
+		'bravada', 'esotera', 'roseta', 'anima', 'kahuna', 'septera', 'fluida', 'verbosa', 
 	);
 
 	public function __construct(){
@@ -84,6 +84,9 @@ class Cryout_Theme_Settings {
 
 		$current_theme_slug = strtolower( wp_get_theme()->Template );
 		$current_theme_version = wp_get_theme($current_theme_slug)->Version;
+		
+		// better detection of theme version
+		if (defined('_CRYOUT_THEME_VERSION')) $current_theme_version = _CRYOUT_THEME_VERSION;
 
 		if (!in_array( $current_theme_slug, array_keys( $this->supported_themes) )) {
 			// theme slug does not match supported themes

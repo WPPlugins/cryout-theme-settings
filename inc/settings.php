@@ -67,7 +67,7 @@ $url = plugin_dir_url( dirname(__FILE__) ) . 'media';
 						<h3 class="hndle"><span>About</span></h3>
 						<div class="inside">
 							<?php if ($this->status != 4) { ?>
-								<p>This plugin is designed to inter-operate with our supported themes to enable their advanced theme settings pages:</p>
+								<p>This plugin is designed to inter-operate with the supported themes to enable their advanced theme settings pages:</p>
 								<ul>	<li><a href="http://wordpress.org/themes/mantra" target="_blank"><img src="<?php echo $url . '/mantra.jpg'; ?>" /><span>Mantra</span></a> version 2.5 and newer</li>
 								<li><a href="http://wordpress.org/themes/nirvana" target="_blank"><img src="<?php echo $url . '/nirvana.jpg'; ?>" /><span>Nirvana</span></a> version 1.2 and newer</li>
 								<li><a href="http://wordpress.org/themes/parabola" target="_blank"><img src="<?php echo $url . '/parabola.jpg'; ?>" /><span>Parabola</span></a> version 1.6 and newer</li>
@@ -76,9 +76,9 @@ $url = plugin_dir_url( dirname(__FILE__) ) . 'media';
 							<?php } else { ?>
 								<p>
 								This plugin restores the settings page to working condition on WordPress 4.4-RC1 and newer with:
-								<ul>	<li><a href="http://wordpress.org/themes/mantra" target="_blank"><img src="<?php echo $url . '/mantra.jpg'; ?>" /><span>Mantra</span></a> versions 2.0 - 2.4.1.1</li>
-								<li><a href="http://wordpress.org/themes/parabola" target="_blank"><img src="<?php echo $url . '/parabola.jpg'; ?>" /><span>Parabola</span></a> versions 0.9 - 1.5.1</li>
-								<li><a href="http://wordpress.org/themes/tempera" target="_blank"><img src="<?php echo $url . '/tempera.jpg'; ?>" /><span>Tempera</span></a> versions 0.9 - 1.3.3</li>		</ul>
+								<ul>	<li><a href="http://wordpress.org/themes/mantra" target="_blank"><img src="<?php echo $url . '/mantra.jpg'; ?>" /><span>Mantra</span></a> versions 2.0 to 2.4.1.1</li>
+								<li><a href="http://wordpress.org/themes/parabola" target="_blank"><img src="<?php echo $url . '/parabola.jpg'; ?>" /><span>Parabola</span></a> versions 0.9 to 1.5.1</li>
+								<li><a href="http://wordpress.org/themes/tempera" target="_blank"><img src="<?php echo $url . '/tempera.jpg'; ?>" /><span>Tempera</span></a> versions 0.9 to 1.3.3</li>		</ul>
 								</p>
 								<p>If you are using a different theme or a theme version not listed here this plugin will not activate.</p>
 							<?php } ?>
@@ -122,8 +122,8 @@ $url = plugin_dir_url( dirname(__FILE__) ) . 'media';
 
 								<div class="inside">
 									<div style="text-align: center; margin: auto">
-										For support questions,<br>
-										please use <a target="_blank" href="http://www.cryoutcreations.eu/forum">our forum</a>.
+										For support questions, issues<br>
+										or suggestions, please use <a target="_blank" href="https://www.cryoutcreations.eu/forums/f/wordpress/plugins/serious-settings">our forum</a>.
 									</div>
 								</div>
 							</div>

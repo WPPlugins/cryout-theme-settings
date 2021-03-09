@@ -10,8 +10,6 @@ endif;
 function mantra_theme_settings_restore($class='') {
 	global $cryout_theme_settings;
 ?>
-	<div id="jsAlert" class=""><b>Checking jQuery functionality...</b><br/><em>If this message remains visible after the page has loaded then there is a problem with your WordPress jQuery library. This can have several causes, including incompatible plugins.
-	The Settings page cannot function without jQuery.</em></div>
 		<form name="mantra_form" action="options.php" method="post" enctype="multipart/form-data">
 			<div id="accordion">
 				<?php settings_fields('ma_options'); ?>

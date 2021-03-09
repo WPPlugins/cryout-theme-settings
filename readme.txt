@@ -2,9 +2,9 @@
 Contributors: Cryout Creations
 Donate link: https://www.cryoutcreations.eu/donate/
 Tags: theme, admin
-Requires at least: 4.2
-Tested up to: 5.5
-Stable tag: 0.5.11
+Requires at least: 4.5
+Tested up to: 5.7
+Stable tag: 0.5.12
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -12,7 +12,7 @@ This plugin is designed to inter-operate with our Mantra, Parabola, Tempera, Nir
 
 == Description ==
 
-This plugin is designed to inter-operate with our [Nirvana](https://wordpress.org/themes/nirvana/), [Tempera](https://wordpress.org/themes/tempera/), [Parabola](https://wordpress.org/themes/parabola/) and [Mantra](https://wordpress.org/themes/mantra/) themes and enable their advanced settings pages which we had to remove due to the Customize-based settings transition.
+This plugin is designed to inter-operate with our [Nirvana](https://wordpress.org/themes/nirvana/), [Tempera](https://wordpress.org/themes/tempera/), [Parabola](https://wordpress.org/themes/parabola/) and [Mantra](https://wordpress.org/themes/mantra/) themes and enable their advanced settings pages on current WordPress versions.
 
 = Compatibility = 
 The plugin is intended to be used with the following theme releases regardless of WordPress version:
@@ -24,9 +24,10 @@ The plugin is intended to be used with the following theme releases regardless o
 
 Additionally, it is needed to correct an incompatibility between WordPress 4.4 and newer and the following theme versions:
 
-* Tempera versions 0.9 - 1.3.3
-* Parabola versions 0.9 - 1.5.1
-* Mantra versions 2.0 - 2.4.1.1
+* Tempera versions 0.9 to 1.3.3
+* Parabola versions 0.9 to 1.5.1
+* Mantra versions 2.0 to 2.4.1.1
+* No Nirvana versions are supported in compatibility mode
 
 This plugin will do nothing if you do not use any of the listed themes.
 
@@ -45,8 +46,14 @@ This plugin will do nothing if you do not use any of the listed themes.
 1. Upload `cryout-theme-settings` folder to the `/wp-content/plugins/` directory
 2. Activate the plugin through the 'Plugins' menu in WordPress
 3. Navigate to Appearance > [Theme] Settings to access the restored theme settings page. 
+4. Additionally, check the plugin's status on the Appearance > Serious Theme Settings page. 
 
 == Changelog ==
+
+= 0.5.12 =
+* Updated for compatibility with the changes in Parabola 2.4.0
+* Improved version detection for better compatibility with customized themes
+* Bumped supported WordPress version to 5.7
 
 = 0.5.11 = 
 * Updated for compatibility with the changes in Mantra 3.3.0

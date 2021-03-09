@@ -2,7 +2,6 @@
 // Exit if accessed directly
 if ( !defined( 'ABSPATH' ) ) exit; 
 
-	
 ?>
 	<div id="latest-themes" class="postbox">
 		<h3 class="hndle"> Our latest free themes </h3>
@@ -26,7 +25,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 	<div id="priority-support" class="postbox priority-support">
 		<h3 class="hndle"> Need help? </h3>
 		<div class="inside">
-			<a href="https://www.cryoutcreations.eu/pricing" target="_blank"><img src="<?php echo $url ?>/priority-support.jpg"></a>
+			<a href="https://www.cryoutcreations.eu/pricing#extra-services" target="_blank"><img src="<?php echo $url ?>/priority-support.jpg"></a>
 		</div><!--inside-->
 	</div>
 	
@@ -95,7 +94,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 			top: 50%;
 			-webkit-transform:translateY(-50%);
 			transform:translateY(-50%);
-			z-index: 999;
+			z-index: 3; /* higher value overlap the tooltips */
 			display: block;
 			padding: 4% 3%;
 			width: auto;
