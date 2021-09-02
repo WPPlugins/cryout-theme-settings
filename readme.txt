@@ -3,8 +3,8 @@ Contributors: Cryout Creations
 Donate link: https://www.cryoutcreations.eu/donate/
 Tags: theme, admin
 Requires at least: 4.5
-Tested up to: 5.7
-Stable tag: 0.5.12
+Tested up to: 5.8.0
+Stable tag: 0.5.13
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -22,14 +22,14 @@ The plugin is intended to be used with the following theme releases regardless o
 * Parabola version 1.6 and newer
 * Mantra version 2.5 and newer
 
-Additionally, it is needed to correct an incompatibility between WordPress 4.4 and newer and the following theme versions:
+Additionally, it was needed to correct an incompatibility between a change introduced by WordPress 4.4 and the following theme versions:
 
 * Tempera versions 0.9 to 1.3.3
 * Parabola versions 0.9 to 1.5.1
 * Mantra versions 2.0 to 2.4.1.1
 * No Nirvana versions are supported in compatibility mode
 
-This plugin will do nothing if you do not use any of the listed themes.
+This plugin has no use and will do nothing if you do not use any of the listed themes.
 
 == Installation ==
 
@@ -49,6 +49,10 @@ This plugin will do nothing if you do not use any of the listed themes.
 4. Additionally, check the plugin's status on the Appearance > Serious Theme Settings page. 
 
 == Changelog ==
+
+= 0.5.13 =
+* Updated for compatibility with the changes in Nirvana 1.6.0
+* Bumped supported WordPress version to 5.8
 
 = 0.5.12 =
 * Updated for compatibility with the changes in Parabola 2.4.0
