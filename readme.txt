@@ -3,8 +3,8 @@ Contributors: Cryout Creations
 Donate link: https://www.cryoutcreations.eu/donate/
 Tags: theme, admin
 Requires at least: 4.5
-Tested up to: 5.8.0
-Stable tag: 0.5.13
+Tested up to: 6.2
+Stable tag: 0.5.14
 License: GPLv3
 License URI: http://www.gnu.org/licenses/gpl.html
 
@@ -49,6 +49,10 @@ This plugin has no use and will do nothing if you do not use any of the listed t
 4. Additionally, check the plugin's status on the Appearance > Serious Theme Settings page. 
 
 == Changelog ==
+
+= 0.5.14 =
+* Updated for compatibility with the changes in Tempera 1.8.0
+* Bumped supported WordPress version to 5.9
 
 = 0.5.13 =
 * Updated for compatibility with the changes in Nirvana 1.6.0
