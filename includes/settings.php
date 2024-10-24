@@ -5,7 +5,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 $theme_page_url = admin_url( 'themes.php?page=' . $this->current_theme['slug'] . '-page' );
 $theme_slug = $this->current_theme['slug'];
 $theme_name = ucwords($this->current_theme['slug']);
-$url = plugin_dir_url( dirname(__FILE__) ) . 'media';
+$url = plugin_dir_url( dirname(__FILE__) ) . 'resources/media';
 ?>
 
 	<div class="wrap">
@@ -53,7 +53,7 @@ $url = plugin_dir_url( dirname(__FILE__) ) . 'media';
 			<?php endif; ?>
 			<?php if ($this->renamed_theme) :?>
 			<div class="notice error">
-				<p style="font-size: 1.4em; ">The plugin has detected that you have renamed the theme folder - this will limit your ability to update the theme.<br>
+				<p style="font-size: 1.4em;">The plugin has detected that you have renamed the theme folder - this will limit your ability to update the theme.<br>
 				If you need to customize the theme code, we strongly recommend using a <a href="http://www.cryoutcreations.eu/wordpress-themes/wordpress-tutorials/wordpress-child-themes" target="_blank">child theme</a>.</p>
 			</div>
 			<?php endif; ?>
@@ -72,7 +72,6 @@ $url = plugin_dir_url( dirname(__FILE__) ) . 'media';
 								<li><a href="http://wordpress.org/themes/nirvana" target="_blank"><img src="<?php echo $url . '/nirvana.jpg'; ?>" /><span>Nirvana</span></a> version 1.2 and newer</li>
 								<li><a href="http://wordpress.org/themes/parabola" target="_blank"><img src="<?php echo $url . '/parabola.jpg'; ?>" /><span>Parabola</span></a> version 1.6 and newer</li>
 								<li><a href="http://wordpress.org/themes/tempera" target="_blank"><img src="<?php echo $url . '/tempera.jpg'; ?>" /><span>Tempera</span></a> version 1.4 and newer</li>	</ul>
-								<p>If you are using a different theme or a theme version not listed here this plugin will not activate.</p>
 							<?php } else { ?>
 								<p>
 								This plugin restores the settings page to working condition on WordPress 4.4-RC1 and newer with:
@@ -80,8 +79,8 @@ $url = plugin_dir_url( dirname(__FILE__) ) . 'media';
 								<li><a href="http://wordpress.org/themes/parabola" target="_blank"><img src="<?php echo $url . '/parabola.jpg'; ?>" /><span>Parabola</span></a> versions 0.9 to 1.5.1</li>
 								<li><a href="http://wordpress.org/themes/tempera" target="_blank"><img src="<?php echo $url . '/tempera.jpg'; ?>" /><span>Tempera</span></a> versions 0.9 to 1.3.3</li>		</ul>
 								</p>
-								<p>If you are using a different theme or a theme version not listed here this plugin will not activate.</p>
 							<?php } ?>
+							<p>If you are using a theme version not listed here this plugin will not activate. If you are using a theme not listed above this plugin is not needed.</p>
 						</div>
 					</div>
 

@@ -25,7 +25,7 @@ function tempera_theme_settings_restore($class='') {
 } // tempera_theme_settings_restore()
 
 function tempera_extra() { 
-	$url = untrailingslashit( plugin_dir_url( dirname(__FILE__) ) ) . '/media';
+	$url = untrailingslashit( plugin_dir_url( dirname(__FILE__) ) ) . '/resources/media';
 	include_once( plugin_dir_path( __FILE__ ) . 'extra.php' );
 } // tempera_extra()
 
